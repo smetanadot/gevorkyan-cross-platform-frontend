@@ -1,0 +1,25 @@
+<mat-toolbar class="header-toolbar">
+  <a routerLink="/stations" class="brand">
+    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://w3.org">
+      <circle cx="50" cy="50" r="44" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+      <path d="M50 18 C34 42, 30 58, 50 78 C70 58, 66 42, 50 18 Z" fill="#38bdf8"/>
+      <circle cx="50" cy="57" r="9" fill="#facc15"/>
+    </svg>
+    <span class="brand-name">GasNetwork</span>
+  </a>
+
+  <nav class="nav-menu">
+    <a mat-button routerLink="/stations" routerLinkActive="active-nav">Станции</a>
+    <a mat-button routerLink="/requests" routerLinkActive="active-nav">Заявки</a>
+    <a mat-button routerLink="/reports" routerLinkActive="active-nav">Отчеты</a>
+
+    @if (auth.currentRole(); as role) {
+      <span style="align-self: center; margin: 0 12px; font-size: 0.9rem;">
+        Роль: <b>{{ role | uppercase }}</b>
+      </span>
+      <button mat-button (click)="logout()">Выйти</button>
+    } @else {
+      <a mat-button routerLink="/login" routerLinkActive="active-nav">Вход</a>
+    }
+  </nav>
+</mat-toolbar>

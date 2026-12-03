@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>{{ data ? 'Редактировать станцию' : 'Новая компрессорная станция' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content class="form-grid">
+    
+    <mat-form-field appearance="outline">
+      <mat-label>Название КС</mat-label>
+      <input matInput formControlName="name" placeholder="КС-15 Южная">
+      @if (form.get('name')?.invalid) {
+        <mat-error>Введите название (мин. 2 символа)</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Создаваемое давление (Па)</mat-label>
+      <input matInput type="number" formControlName="outputPressure">
+      @if (form.get('outputPressure')?.invalid) {
+        <mat-error>Давление должно быть больше 0</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Мощность 1 агрегата (м³/с)</mat-label>
+      <input matInput type="number" formControlName="unitPerformance">
+      @if (form.get('unitPerformance')?.invalid) {
+        <mat-error>Мощность должна быть больше 0</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Всего агрегатов</mat-label>
+      <input matInput type="number" formControlName="aggregatorCount">
+      @if (form.get('aggregatorCount')?.invalid) {
+        <mat-error>Минимум 1 агрегат</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Работающих агрегатов</mat-label>
+      <input matInput type="number" formControlName="workingAggregatorCount">
+      @if (form.get('workingAggregatorCount')?.invalid) {
+        <mat-error>Не может быть меньше 0</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Наработка (часы)</mat-label>
+      <input matInput type="number" formControlName="operatingHours">
+      @if (form.get('operatingHours')?.invalid) {
+        <mat-error>Не может быть отрицательной</mat-error>
+      }
+    </mat-form-field>
+
+    @if (form.hasError('workingExceedsTotal')) {
+      <div class="validation-banner">
+        Ошибка: количество работающих агрегатов не может превышать общее количество!
+      </div>
+    }
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Отмена</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+      Сохранить
+    </button>
+  </mat-dialog-actions>
+</form>

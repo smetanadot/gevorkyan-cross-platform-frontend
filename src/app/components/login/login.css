@@ -1,0 +1,22 @@
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 16px;
+}
+.full-width {
+  width: 100%;
+  margin-top: 12px;
+}
+.error-alert {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}

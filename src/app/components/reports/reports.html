@@ -1,0 +1,66 @@
+<h1>Сводные аналитические отчеты (LINQ)</h1>
+
+@if (!auth.isLoggedIn()) {
+  <div class="auth-banner">
+    <p>Аналитические отчеты доступны только авторизованным пользователям (<b>admin</b> или <b>guest</b>).</p>
+    <a mat-raised-button color="primary" routerLink="/login">Перейти к авторизации</a>
+  </div>
+} @else {
+  <mat-tab-group>
+    <mat-tab label="Загруженность КС">
+      <div class="report-grid">
+        @for (item of workload(); track $index) {
+          <mat-card>
+            <mat-card-content>
+              @for (key of objectKeys(item); track key) {
+                <p><b>{{ getLabel(key) }}:</b> {{ item[key] }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        } @empty { <p class="empty-msg">Нет данных для отображения</p> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Просроченные заявки">
+      <div class="report-grid">
+        @for (item of overdue(); track $index) {
+          <mat-card>
+            <mat-card-content>
+              @for (key of objectKeys(item); track key) {
+                <p><b>{{ getLabel(key) }}:</b> {{ item[key] }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        } @empty { <p class="empty-msg">Просроченных заявок нет</p> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Активное ТО">
+      <div class="report-grid">
+        @for (item of activeMaintenance(); track $index) {
+          <mat-card>
+            <mat-card-content>
+              @for (key of objectKeys(item); track key) {
+                <p><b>{{ getLabel(key) }}:</b> {{ item[key] }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        } @empty { <p class="empty-msg">Активных заявок в работе нет</p> }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Сводка по времени">
+      <div class="report-grid">
+        @for (item of timeSummary(); track $index) {
+          <mat-card>
+            <mat-card-content>
+              @for (key of objectKeys(item); track key) {
+                <p><b>{{ getLabel(key) }}:</b> {{ item[key] }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        } @empty { <p class="empty-msg">Нет данных по трудозатратам</p> }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+}

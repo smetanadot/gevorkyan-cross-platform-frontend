@@ -1,0 +1,43 @@
+.header-toolbar {
+  background-color: #b3caff;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+  color: rgba(0, 0, 0);
+}
+
+.header-toolbar::before {
+  content: "GAS NETWORK";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: rgba(0, 0, 0, 0.203);
+  pointer-events: none; /* Чтобы не блокировать клики по меню */
+  user-select: none;    /* Чтобы текст нельзя было выделить мышкой */
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-name {
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+.nav-menu {
+  display: flex;
+  gap: 8px;
+}
+.active-nav {
+  background-color: rgba(255, 255, 255, 0.18);
+}

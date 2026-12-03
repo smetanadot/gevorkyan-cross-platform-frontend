@@ -1,0 +1,99 @@
+<div class="toolbar">
+  <h1>Компрессорные станции</h1>
+
+  <div class="controls">
+    <mat-form-field appearance="outline" class="search-box">
+      <mat-label>Поиск по названию...</mat-label>
+      <input matInput [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-button-toggle-group [ngModel]="viewMode()" (ngModelChange)="viewMode.set($event)">
+      <mat-button-toggle value="table">
+        <mat-icon>table_rows</mat-icon> Таблица
+      </mat-button-toggle>
+      <mat-button-toggle value="cards">
+        <mat-icon>grid_view</mat-icon> Карточки
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+
+    @if (auth.isAdmin()) {
+      <button mat-raised-button color="primary" (click)="openDialog()">
+        <mat-icon>add</mat-icon> Добавить КС
+      </button>
+    }
+  </div>
+</div>
+
+<!-- 1. ТАБЛИЦА -->
+@if (viewMode() === 'table') {
+  <div class="mat-elevation-z2">
+    <table mat-table [dataSource]="filteredStations()" matSort (matSortChange)="onSortChange($event)" class="full-table">
+
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let s">{{ s.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Название</th>
+        <td mat-cell *matCellDef="let s"><b>{{ s.name }}</b></td>
+      </ng-container>
+
+      <ng-container matColumnDef="outputPressure">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Давление (Па)</th>
+        <td mat-cell *matCellDef="let s">{{ s.outputPressure | number }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="aggregators">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="workingAggregatorCount">Агрегаты (раб / всего)</th>
+        <td mat-cell *matCellDef="let s">{{ s.workingAggregatorCount }} / {{ s.aggregatorCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="operatingHours">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Наработка (ч)</th>
+        <td mat-cell *matCellDef="let s">{{ s.operatingHours }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Действия</th>
+        <td mat-cell *matCellDef="let s">
+          <button mat-icon-button color="primary" (click)="openDialog(s)" title="Редактировать">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteStation(s.id)" title="Удалить">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+    </table>
+  </div>
+}
+
+<!-- 2. КАРТОЧКИ -->
+@if (viewMode() === 'cards') {
+  <div class="cards-grid">
+    @for (s of filteredStations(); track s.id) {
+      <mat-card class="station-card">
+        <mat-card-header>
+          <mat-card-title>{{ s.name }}</mat-card-title>
+          <mat-card-subtitle>ID: {{ s.id }} | Наработка: {{ s.operatingHours }} ч.</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="card-content">
+          <p><b>Давление на выходе:</b> {{ s.outputPressure | number }} Па</p>
+          <p><b>Мощность агрегата:</b> {{ s.unitPerformance }} м³/с</p>
+          <p><b>Агрегаты в работе:</b> {{ s.workingAggregatorCount }} из {{ s.aggregatorCount }}</p>
+        </mat-card-content>
+        @if (auth.isAdmin()) {
+          <mat-card-actions align="end">
+            <button mat-button color="primary" (click)="openDialog(s)">Изменить</button>
+            <button mat-button color="warn" (click)="deleteStation(s.id)">Удалить</button>
+          </mat-card-actions>
+        }
+      </mat-card>
+    }
+  </div>
+}

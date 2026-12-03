@@ -1,0 +1,73 @@
+<div class="toolbar">
+  <h1>Заявки на техническое обслуживание</h1>
+
+  <div class="controls">
+    <mat-form-field appearance="outline" class="filter-box">
+      <mat-label>Поиск по описанию...</mat-label>
+      <input matInput [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-box">
+      <mat-label>Статус</mat-label>
+      <mat-select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+        <mat-option value="ALL">Все статусы</mat-option>
+        <mat-option value="0">Новая</mat-option>
+        <mat-option value="1">В работе</mat-option>
+        <mat-option value="2">Завершена</mat-option>
+        <mat-option value="3">Отменена</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    @if (auth.isAdmin()) {
+      <button mat-raised-button color="primary" (click)="openDialog()">
+        <mat-icon>add</mat-icon> Новая заявка
+      </button>
+    }
+  </div>
+</div>
+
+<div class="mat-elevation-z2">
+  <table mat-table [dataSource]="filteredRequests()" matSort (matSortChange)="onSortChange($event)" class="full-table">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let r">{{ r.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="stationId">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Станция</th>
+      <td mat-cell *matCellDef="let r"><b>{{ getStationName(r.stationId) }}</b></td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Описание работ</th>
+      <td mat-cell *matCellDef="let r">{{ r.description }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Статус</th>
+      <td mat-cell *matCellDef="let r">{{ statusLabels[r.status] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="hours">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header="plannedHours">План / Факт (ч)</th>
+      <td mat-cell *matCellDef="let r">{{ r.plannedHours }} / {{ r.actualHours ?? '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Действия</th>
+      <td mat-cell *matCellDef="let r">
+        <button mat-icon-button color="primary" (click)="openDialog(r)" title="Редактировать">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteRequest(r.id)" title="Удалить">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+  </table>
+</div>
